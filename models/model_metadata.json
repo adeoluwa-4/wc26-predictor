@@ -1,14 +1,14 @@
 {
-  "model_version": "20261221T143108Z-c1773d3e7562",
-  "trained_at": "2026-12-21T14:31:08.745755+00:00",
-  "training_duration_seconds": 3.102,
+  "model_version": "20261228T154820Z-c1773d3e7562",
+  "trained_at": "2026-12-28T15:48:20.409693+00:00",
+  "training_duration_seconds": 4.048,
   "data_snapshot_version": "c1773d3e75629ceaa8215f09173f00a9053c04ecfb6bd1beb0b76080b1528dfb",
   "training_source": "analytics.mart_model_features",
   "warehouse_path": "data/warehouse/wc26.duckdb",
   "artifact_checksums": {
-    "outcome_model.joblib": "8cb8c35aa0f8ceb0369c652c967acdcb17877be4fe497d81ffea5e57e15eabbe",
-    "home_goals_model.cbm": "e977c36277eb67f26167c4d0a518de3ae6a56c6f805c2da98493fd61009f12e3",
-    "away_goals_model.cbm": "a6d24673ba801a1148416c1d8db10bbd0555ec80e3264386d455a59cdaad0b99",
+    "outcome_model.joblib": "8b5577ff379ecb5ec1ed323514a7881976f69b4abb97d88751d16a0abcaaa52b",
+    "home_goals_model.cbm": "4c0f50c006c58ea8d5422a228cd69b55f533d375ccc6fc5d7fca72189edb6adb",
+    "away_goals_model.cbm": "62b7cfadf72159581f233f6b288c89ad8a1e211026cabc190f8ecafa75eb8e91",
     "team_profiles.parquet": "2bacb75366bdf9407031d817647bccfba2ca553b1b3ad2bb2191b3d12c507812",
     "h2h_profiles.parquet": "37678fbca504a421150f6650e26cbc0edf91a2a18b3c65bf3b3ef21ed5938254"
   },
