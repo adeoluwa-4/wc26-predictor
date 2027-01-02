@@ -296,7 +296,6 @@ def _build_bracket_svg(knockout: pd.DataFrame) -> str:
         )
 
     left_targets = set(left_r16 + left_qf + left_sf + final)
-    right_targets = set(right_r16 + right_qf + right_sf + final)
 
     for target, (a, b) in ROUND_OF_16_PATHS.items():
         if target in left_targets:
@@ -336,7 +335,6 @@ def _build_bracket_svg(knockout: pd.DataFrame) -> str:
         away_team = str(row["away_team"])
         home_flag, home_name = _team_parts(home_team)
         away_flag, away_name = _team_parts(away_team)
-        winner = str(row.get("winner") or "")
         home_w = "700"
         away_w = "700"
         card_y = y - (card_h / 2.0)
@@ -365,7 +363,6 @@ def _build_bracket_svg(knockout: pd.DataFrame) -> str:
         away_team = str(row["away_team"])
         home_flag, home_name = _team_parts(home_team)
         away_flag, away_name = _team_parts(away_team)
-        winner = str(row.get("winner") or "")
         home_w = "700"
         away_w = "700"
         card_y = y - (card_h / 2.0)
