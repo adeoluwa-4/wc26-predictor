@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 from src.simulation.config import SimulationConfig
 from src.simulation.team_config import groups_from_team_config, load_team_config, projected_placeholder_rows
@@ -59,8 +60,5 @@ def test_invalid_status_fails(tmp_path: Path):
     path = tmp_path / "bad.csv"
     bad.to_csv(path, index=False)
 
-    try:
+    with pytest.raises(ValueError, match="Invalid status values"):
         load_team_config(path)
-        assert False, "Expected ValueError for invalid status"
-    except ValueError as exc:
-        assert "Invalid status values" in str(exc)
