@@ -77,8 +77,7 @@ def compute_team_rolling_features(team_history: pd.DataFrame, windows: Sequence[
     for col in feature_cols:
         df[col] = 0.0
 
-    for team, team_df in df.groupby("team", sort=False):
-        team_indices = team_df.index
+    for _, team_df in df.groupby("team", sort=False):
         prior_queue: deque[dict[str, int]] = deque(maxlen=max_window)
 
         # Process one date bucket at a time to prevent same-date leakage.
