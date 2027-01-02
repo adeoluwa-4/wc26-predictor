@@ -3,6 +3,7 @@ import importlib
 
 import duckdb
 import pandas as pd
+import pytest
 
 from src.platform import pipeline
 from src.platform.pipeline import (
@@ -71,11 +72,8 @@ def test_snapshot_is_immutable_and_manifested(monkeypatch, tmp_path: Path):
 
     assert Path(manifest["snapshot_path"]).exists()
     assert Path(manifest["snapshot_path"] + ".manifest.json").exists()
-    try:
+    with pytest.raises(FileExistsError):
         create_immutable_snapshot(source, config)
-        assert False, "Expected immutable snapshot collision to fail"
-    except FileExistsError:
-        pass
 
 
 def test_invalid_rows_are_quarantined(tmp_path: Path):
