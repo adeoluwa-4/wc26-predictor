@@ -156,10 +156,9 @@ def load_international_results() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFra
         "FALSE": False,
         "true": True,
         "false": False,
+        # Also covers 1 and 0, which hash the same as True and False
         True: True,
         False: False,
-        1: True,
-        0: False,
     }
     results["neutral"] = results["neutral"].map(neutral_map).fillna(False).astype(bool)
 
