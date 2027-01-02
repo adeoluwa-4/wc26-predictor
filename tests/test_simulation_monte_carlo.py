@@ -1,3 +1,5 @@
+import pytest
+
 from src.simulation.config import SimulationConfig
 from src.simulation.monte_carlo import run_world_cup_simulation
 
@@ -58,13 +60,10 @@ def test_requires_fixed_group_file_unless_debug_fallback_enabled(tmp_path):
         allow_auto_groups_debug=False,
     )
 
-    try:
+    with pytest.raises(FileNotFoundError, match="Fixed group config file is required"):
         run_world_cup_simulation(
             n_simulations=1,
             groups=None,
             config=cfg,
             predict_match_fn=lightweight_predictor,
         )
-        assert False, "Expected FileNotFoundError when fixed group config is missing"
-    except FileNotFoundError as exc:
-        assert "Fixed group config file is required" in str(exc)
